@@ -8,9 +8,11 @@ const TodoForm = () => {
 
   const [formData, setFormData] = useState<string>("");
   const [isEdit, setIsEdit] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null)
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setFormData(e.target.value);
+    setError(null)
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -19,10 +21,11 @@ const TodoForm = () => {
     if (formData === "") return;
 
     const findDataTodo = todoList.find(
-      (item) => item.task.toLowerCase() === formData.toLowerCase()
+      (item) => item.task.toLowerCase() === formData.toLowerCase() && item.id !== isEdit
     );
     if (findDataTodo) {
       setFormData("");
+      setError("Task already exits!")
       return;
     }
 
@@ -38,8 +41,9 @@ const TodoForm = () => {
         ...prev,
         { id: Date.now(), task: formData, checked: false },
       ]);
+      
     }
-
+    setError(null)
     setFormData("");
   };
 
@@ -77,6 +81,7 @@ const TodoForm = () => {
           placeholder="Enter Task here...."
           onChange={handleChange}
         />
+       {error && <p className="text-red-500 ">{error}</p>}
         <button
           type="submit"
           className="bg-sky-400 px-5 py-3 rounded-md  text-white font-bold absolute  right-0 top-0 hover:bg-sky-500 hover:shadow-md hover:shadow-sky-300 focus:ring-2 focus:outline-none focus:ring-sky-400"

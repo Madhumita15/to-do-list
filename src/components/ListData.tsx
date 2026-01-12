@@ -10,11 +10,11 @@ const ListData: React.FC<TodoListProps> = ({
 }) => {
   return (
     <>
-      <ul className="mt-6">
+      <ul className="mt-4">
         {todoList?.map((item, index) => {
           return (
             <li
-              className={` bg-sky-50 border-2 border-sky-100   m-4 w-[450px] font-bold p-2 rounded-md flex items-center hover:shadow-md hover:shadow-sky-300 relative`}
+              className={` bg-sky-50 border-2 border-sky-100   m-2 w-[450px] font-bold p-2 rounded-md flex items-center hover:shadow-md hover:shadow-sky-300 relative`}
               key={item.id || index}
             >
               <button onClick={() => handleClick(item.id)}>
